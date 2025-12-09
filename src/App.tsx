@@ -1,14 +1,20 @@
-import { useState } from 'react'
-
+import GlobalStyle from "./styles/GlobalStyle.ts";
+import { BrowserRouter, Route, Routes } from "react-router";
+import SignupResult from "./pages/SignupResult.tsx";
+import Signup from "./pages/Signup.tsx";
 
 function App() {
-  const [count, setCount] = useState(0)
-
-  return (
-    <>
-
-    </>
-  )
+    return (
+        <>
+            <GlobalStyle />
+            <BrowserRouter>
+                <Routes>
+                    <Route path={"/"} element={<Signup />} />
+                    <Route path={"/result"} element={<SignupResult />} />
+                </Routes>
+            </BrowserRouter>
+        </>
+    );
 }
 
-export default App
+export default App;
