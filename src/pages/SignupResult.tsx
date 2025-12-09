@@ -1,6 +1,7 @@
 import { useSearchParams } from "react-router";
 import { Card, Title, Wrapper } from "./Signup.tsx";
 import styled from "styled-components";
+import { useState } from "react";
 
 const SectionTitle = styled.h2`
     font-size: 20px;
@@ -32,6 +33,9 @@ function SignupResult() {
     const password = params.get("password") || "";
     const name = params.get("name") || "";
     const email = params.get("email") || "";
+
+
+
 
     return (
         <>

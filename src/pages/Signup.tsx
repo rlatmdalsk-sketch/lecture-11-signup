@@ -1,6 +1,6 @@
 import styled from "styled-components";
-import { type FormEvent, useState } from "react";
 import { useNavigate } from "react-router";
+import { useForm } from "react-hook-form";
 
 export const Wrapper = styled.div`
     width: 100vw;
@@ -74,42 +74,60 @@ const Button = styled.button`
     }
 `
 
+type FormValues = {
+    username: string,
+    password: string,
+    name: string,
+    email: string,
+}
+
 function Signup() {
     const navigate = useNavigate();
 
-    const [username, setUsername] = useState("");
-    const [password, setPassword] = useState("");
-    const [name, setName] = useState("");
-    const [email, setEmail] = useState("");
+    const {register, handleSubmit, formState: { errors }} = useForm<FormValues>();
 
-    const onSubmit = (e: FormEvent<HTMLFormElement>) => {
-        const data = {username, password, name, email};
-        e.preventDefault();
+    const onSubmit = (data:FormValues) => {
         const queryString = new URLSearchParams(data).toString();
         navigate(`/result?${queryString}`);
-    }
+    };
 
 
     return (
         <Wrapper>
             <Card>
                 <Title>회원가입</Title>
-                <Form onSubmit={onSubmit}>
+                <Form onSubmit={handleSubmit(onSubmit)}>
                     <InputGroup>
-                        <Input placeholder={"아이디"} onChange={(e) => setUsername(e.target.value)} />
-                        <ErrorText>에러메시지</ErrorText>
+                        <Input placeholder={"아이디"} {...register("username",{
+                            required: "아이디를 입력"
+                        })}/>
+                        {errors.username && <ErrorText>{errors.username.message}</ErrorText>}
                     </InputGroup>
                     <InputGroup>
-                        <Input placeholder={"비밀번호"} type={"password"}  onChange={(e) => setPassword(e.target.value)} />
-                        <ErrorText>에러메시지</ErrorText>
+                        <Input placeholder={"비밀번호"} type={"password"}  {...register("password",{
+                            required: "비밀번호를 입력",
+                            minLength: {
+                                value: 6,
+                                message: "비밀번호는 최소 6자 이상이어야 합니다."
+                            }
+                        })}/>
+                        {errors.password && <ErrorText>{errors.password.message}</ErrorText>}
                     </InputGroup>
                     <InputGroup>
-                        <Input placeholder={"이름"} onChange={(e) => setName(e.target.value)} />
-                        <ErrorText>에러메시지</ErrorText>
+                        <Input placeholder={"이름"} {...register("name", {
+                            required: "이름 입력"
+                        })} />
+                        {errors.name && <ErrorText>{errors.name.message}</ErrorText>}
                     </InputGroup>
                     <InputGroup>
-                        <Input placeholder={"이메일"} type={"email"} onChange={(e) => setEmail(e.target.value)} />
-                        <ErrorText>에러메시지</ErrorText>
+                        <Input placeholder={"이메일"} {...register("email",{
+                            required:"이메일을 입력해주세요",
+                            pattern:{
+                                value: /^\S+@\S+\.\S+$/,
+                                message:"올바른 이메일 형식을 입력해주세요"
+                            }
+                        })} />
+                        {errors.email && <ErrorText>{errors.email.message}</ErrorText>}
                     </InputGroup>
 
                     <Button>회원가입</Button>
