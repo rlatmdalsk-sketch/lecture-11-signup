@@ -1,4 +1,6 @@
 import styled from "styled-components";
+import { type FormEvent, useState } from "react";
+import { useNavigate } from "react-router";
 
 const Wrapper = styled.div`
     width: 100vw;
@@ -73,25 +75,40 @@ const Button = styled.button`
 `
 
 function Signup() {
+    const navigate = useNavigate();
+
+    const [username, setUsername] = useState("");
+    const [password, setPassword] = useState("");
+    const [name, setName] = useState("");
+    const [email, setEmail] = useState("");
+
+    const onSubmit = (e: FormEvent<HTMLFormElement>) => {
+        const data = {username, password, name, email};
+        e.preventDefault();
+        const queryString = new URLSearchParams(data).toString();
+        navigate(`/result?${queryString}`);
+    }
+
+
     return (
         <Wrapper>
             <Card>
                 <Title>회원가입</Title>
-                <Form>
+                <Form onSubmit={onSubmit}>
                     <InputGroup>
-                        <Input placeholder={"아이디"}  />
+                        <Input placeholder={"아이디"} onChange={(e) => setUsername(e.target.value)} />
                         <ErrorText>에러메시지</ErrorText>
                     </InputGroup>
                     <InputGroup>
-                        <Input placeholder={"비밀번호"} type={"password"}  />
+                        <Input placeholder={"비밀번호"} type={"password"}  onChange={(e) => setPassword(e.target.value)} />
                         <ErrorText>에러메시지</ErrorText>
                     </InputGroup>
                     <InputGroup>
-                        <Input placeholder={"이름"} />
+                        <Input placeholder={"이름"} onChange={(e) => setName(e.target.value)} />
                         <ErrorText>에러메시지</ErrorText>
                     </InputGroup>
                     <InputGroup>
-                        <Input placeholder={"이메일"} type={"email"}/>
+                        <Input placeholder={"이메일"} type={"email"} onChange={(e) => setEmail(e.target.value)} />
                         <ErrorText>에러메시지</ErrorText>
                     </InputGroup>
 
