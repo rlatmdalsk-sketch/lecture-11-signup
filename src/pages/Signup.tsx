@@ -98,9 +98,11 @@ function Signup() {
                 <Title>회원가입</Title>
                 <Form onSubmit={handleSubmit(onSubmit)}>
                     <InputGroup>
-                        <Input placeholder={"아이디"} {...register("username",{
+                        <Input placeholder={"아이디"}
+                               {...register("username",{
                             required: "아이디를 입력"
-                        })}/>
+                        })}
+                        />
                         {errors.username && <ErrorText>{errors.username.message}</ErrorText>}
                     </InputGroup>
                     <InputGroup>
